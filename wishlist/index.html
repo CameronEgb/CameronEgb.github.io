@@ -313,9 +313,8 @@
       {
         name: "Big Money", money: "$$$", items: [
           { title: "Hybrid Piano",
-            note: "Real grand action + tactile response system.",
-            img: TH + "commons/thumb/9/9d/Digital-piano-423.jpg/330px-Digital-piano-423.jpg", emoji: "🎹",
-            links: [["Browse", amazon("hybrid digital piano")]] },
+            note: "Real grand action + tactile response system. Yamaha AvantGrand or Kawai Novus.",
+            img: TH + "commons/thumb/9/9d/Digital-piano-423.jpg/330px-Digital-piano-423.jpg", emoji: "🎹" },
         ]
       },
       {
@@ -377,7 +376,7 @@
       { title: "Eeyore", note: "", img: TH + "commons/thumb/6/67/Winnie-the-Pooh_166-1.png/330px-Winnie-the-Pooh_166-1.png", emoji: "🫏", contain: true, q: "eeyore sticker" },
       { title: "Minecraft Pixel Paintings", note: "The in-game paintings, like Skull On Fire", img: IMG + "minecraft-skull-on-fire.png", emoji: "🖼️", q: "minecraft painting sticker" },
       { title: "The School of Athens", note: "Raphael", img: IMG + "school-of-athens.jpg", emoji: "🏛️", q: "school of athens sticker" },
-      { title: "Michelangelo's David", note: "", img: IMG + "david.jpg", emoji: "🗿", q: "michelangelo david sticker" },
+      { title: "Michelangelo's David", note: "", img: IMG + "david.jpg", top: true, emoji: "🗿", q: "michelangelo david sticker" },
       { title: "Dino Nugget", note: "", img: IMG + "dino-nuggets.jpg", contain: true, emoji: "🦕", q: "dino nugget sticker" },
     ];
 
@@ -396,7 +395,7 @@
       if (!item.img) return `<div class="thumb">${emoji}</div>`;
       // If a picture fails to load, fall back to the emoji.
       return `<div class="thumb"><img src="${esc(item.img)}" alt="${esc(item.title)}" loading="lazy" referrerpolicy="no-referrer"
-        ${item.contain ? 'class="contain"' : ""}
+        ${item.contain ? 'class="contain"' : ""}${item.top ? ' style="object-position: top"' : ""}
         onerror="this.parentNode.innerHTML='<span class=&quot;emoji&quot; aria-hidden=&quot;true&quot;>${item.emoji || "🎁"}</span>'"></div>`;
     }
 
