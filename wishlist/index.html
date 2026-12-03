@@ -209,6 +209,7 @@
 
   <nav class="toc" aria-label="Sections">
     <a href="#wishlist">🎁 Wishlist</a>
+    <a href="#tech">🔌 Tech</a>
     <a href="#games">🎮 GameCube Games</a>
     <a href="#stickers">💻 Laptop Stickers</a>
     <a href="#soccer">⚽ Soccer Balls</a>
@@ -220,6 +221,12 @@
       <h2>🎁 The Wishlist</h2>
       <p class="sub">Grouped roughly by price, from "reasonable" to "absolutely not, but a guy can dream."</p>
       <div id="tiers"></div>
+    </section>
+
+    <section id="tech">
+      <h2>🔌 Tech</h2>
+      <p class="sub">Only if you feel inclined to do a little bit of research. Uninformed buys here probably won't be worth it. Tip: tell ChatGPT or Claude your budget and ask it to recommend a good one.</p>
+      <div class="grid" id="tech-grid"></div>
     </section>
 
     <section id="games">
@@ -268,10 +275,6 @@
     const tiers = [
       {
         name: "Normal(er) Asks", money: "$$", items: [
-          { title: "Home NAS or a Raspberry Pi–type board",
-            note: "Something to build a cool home project with. A small file server or a Pi kit both count. Not sure which one? Ask ChatGPT or Claude to recommend a good one at your price point.",
-            img: TH + "commons/thumb/a/a2/NAS_server.png/330px-NAS_server.png", emoji: "🖥️",
-            links: [["Raspberry Pi kits", amazon("raspberry pi 5 starter kit")], ["Home NAS", amazon("home NAS 2 bay"), "alt"]] },
           { title: "Jansen Artist Piano Bench",
             note: "The iconic Paul G. Jansen & Son adjustable artist bench with the tufted leather top.",
             img: IMG + "jansen-bench.jpg", emoji: "🪑",
@@ -284,10 +287,6 @@
             note: "A full kit for building a working model of a single grand piano key's action.",
             img: IMG + "piano-action.jpg", emoji: "🎹",
             links: [["See it on Etsy", "https://www.etsy.com/uk/listing/1070907840/grand-piano-action-model-full-kit-learn"]] },
-          { title: "Photography Gear",
-            note: "A camera or some fun photography gadget. Open to ideas!",
-            img: IMG + "camera.jpg", emoji: "📷",
-            links: [["Browse", amazon("camera photography gift")]] },
           { title: "Drill",
             note: "A good cordless drill/driver.",
             img: IMG + "drill.jpg", emoji: "🔧",
@@ -296,10 +295,6 @@
             note: "A retro mushroom-shaped table lamp, like the classic Artemide Nesso. Any cute one works.",
             img: IMG + "mushroom-lamp.jpg", emoji: "🍄",
             links: [["Amazon", amazon("mushroom lamp")], ["Etsy", etsy("mushroom lamp"), "alt"]] },
-          { title: "Robot Arm",
-            note: "A small desktop robot arm kit I can program and tinker with.",
-            img: IMG + "robot-arm.jpg", emoji: "🦾",
-            links: [["Browse", amazon("desktop robot arm kit programmable")]] },
         ]
       },
       {
@@ -330,6 +325,21 @@
             links: [["Find it", amazon("Sotsu FlipAction portable monitor")]] },
         ]
       },
+    ];
+
+    const tech = [
+          { title: "Home NAS or a Raspberry Pi–type board",
+            note: "Something to build a cool home project with. A small file server or a Pi kit both count.",
+            img: TH + "commons/thumb/a/a2/NAS_server.png/330px-NAS_server.png", emoji: "🖥️",
+            links: [["Raspberry Pi kits", amazon("raspberry pi 5 starter kit")], ["Home NAS", amazon("home NAS 2 bay"), "alt"]] },
+          { title: "Photography Gear",
+            note: "A camera or some fun photography gadget. Open to ideas!",
+            img: IMG + "camera.jpg", emoji: "📷",
+            links: [["Browse", amazon("camera photography gift")]] },
+          { title: "Robot Arm",
+            note: "A small desktop robot arm kit I can program and tinker with.",
+            img: IMG + "robot-arm.jpg", emoji: "🦾",
+            links: [["Browse", amazon("desktop robot arm kit programmable")]] },
     ];
 
     const games = [
@@ -385,6 +395,8 @@
     document.getElementById("tiers").innerHTML = tiers.map(t => `
       <h3 class="tier-title"><span class="money">${t.money}</span> ${esc(t.name)}</h3>
       <div class="grid">${t.items.map(i => card(i)).join("")}</div>`).join("");
+
+    document.getElementById("tech-grid").innerHTML = tech.map(i => card(i)).join("");
 
     document.getElementById("games-grid").innerHTML = games.map((g, i) =>
       card({ ...g, emoji: "🎮", note: "GameCube",
