@@ -438,6 +438,15 @@
       f.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
       snow.appendChild(f);
     }
+
+    // Count clicks on outbound links as GoatCounter events (e.g. "click: Toothless / Etsy")
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href^="http"]');
+      const gc = window.goatcounter;
+      if (!a || !gc || !gc.count) return;
+      const item = a.closest("article")?.querySelector("h4")?.textContent.trim() || "page";
+      gc.count({ path: `click: ${item} / ${a.textContent.trim()}`, title: a.href, event: true });
+    });
   </script>
   <!-- Visit counter (GoatCounter): no cookies, nothing shown on the page -->
   <script data-goatcounter="https://cameronegb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
