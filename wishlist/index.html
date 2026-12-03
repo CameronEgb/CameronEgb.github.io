@@ -156,6 +156,10 @@
       position: relative;
     }
     .card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 10px 22px rgba(0,0,0,.15); }
+    .card.wide { grid-column: span 2; }
+    .collage { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 4px; width: 100%; height: 100%; padding: 6px; }
+    .collage img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; background: #fff; }
+    @media (max-width: 420px) { .card.wide { grid-column: span 1; } }
     .thumb {
       aspect-ratio: 4 / 3; display: grid; place-items: center;
       background: linear-gradient(135deg, #f7efe0, #efe3cc);
@@ -229,7 +233,7 @@
 
     <section id="stickers">
       <h2>💻 Laptop Stickers</h2>
-      <p class="sub">Any of these, any style. Small or medium vinyl stickers are perfect. More ideas on my <a href="https://www.amazon.com/hz/wishlist/ls/34F67CO9S663J" target="_blank" rel="noopener">Amazon sticker list</a>.</p>
+      <p class="sub">Any of these, any style. Small or medium vinyl stickers are perfect.</p>
       <div class="grid small" id="stickers-grid"></div>
     </section>
 
@@ -405,8 +409,17 @@
         links: [["Find it on eBay", ebay(g.title + " gamecube")], ["About", g.wiki, "alt"]] },
         `<span class="rank" aria-label="Rank ${i + 1}">${i + 1}</span>`)).join("");
 
+    const stickerListUrl = "https://www.amazon.com/hz/wishlist/ls/34F67CO9S663J";
+    const collagePics = ["digit.png", "ruff-ruffman.png", "toothless.jpg", "minecraft-skull-on-fire.png",
+      "queen-crest.png", "school-of-athens.jpg", "david.jpg", "road-rug.jpg"];
     document.getElementById("stickers-grid").innerHTML = stickers.map(s =>
-      card({ ...s, links: [["Redbubble", redbubble(s.q)], ["Etsy", etsy(s.q), "alt"]] })).join("");
+      card({ ...s, links: [["Redbubble", redbubble(s.q)], ["Etsy", etsy(s.q), "alt"]] })).join("") + `
+      <article class="card wide">
+        <div class="thumb"><div class="collage">${collagePics.map(f => `<img src="${IMG + f}" alt="" loading="lazy">`).join("")}</div></div>
+        <div class="body"><h4>More Stickers: My Amazon List</h4>
+          <p>A bunch more sticker ideas I've saved on Amazon. Anything on there works.</p>
+          <div class="links"><a href="${stickerListUrl}" target="_blank" rel="noopener">Open the Amazon list</a></div></div>
+      </article>`;
 
     document.getElementById("soccer-grid").innerHTML = soccer.map(s => card(s)).join("");
 
