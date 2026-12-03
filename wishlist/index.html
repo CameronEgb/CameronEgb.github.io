@@ -218,7 +218,7 @@
   <main>
     <section id="wishlist">
       <h2>🎁 The Wishlist</h2>
-      <p class="sub">Grouped roughly by price, from "stocking stuffer-ish" to "absolutely not, but a guy can dream."</p>
+      <p class="sub">Grouped roughly by price, from "reasonable" to "absolutely not, but a guy can dream."</p>
       <div id="tiers"></div>
     </section>
 
@@ -264,44 +264,41 @@
     const TH = "https://thumb.wikimedia.org/wikipedia/";
 
     // ---------- data ----------
+    const IMG = "img/";
     const tiers = [
       {
-        name: "If You're Feeling It", money: "$", items: [
+        name: "Normal(er) Asks", money: "$$", items: [
           { title: "Home NAS or a Raspberry Pi–type board",
-            note: "Something to build a cool home project with. A small file server or a Pi kit both count.",
+            note: "Something to build a cool home project with. A small file server or a Pi kit both count. Not sure which one? Ask ChatGPT or Claude to recommend a good one at your price point.",
             img: TH + "commons/thumb/a/a2/NAS_server.png/330px-NAS_server.png", emoji: "🖥️",
             links: [["Raspberry Pi kits", amazon("raspberry pi 5 starter kit")], ["Home NAS", amazon("home NAS 2 bay"), "alt"]] },
-        ]
-      },
-      {
-        name: "Normal(er) Asks", money: "$$", items: [
-          { title: "Classic Piano Bench",
-            note: "The iconic kind with scrolled sides and a leather (or leather-look) top.",
-            emoji: "🪑",
-            links: [["Find one", amazon("scroll side adjustable piano bench leather")]] },
+          { title: "Jansen Artist Piano Bench",
+            note: "The iconic Paul G. Jansen & Son adjustable artist bench with the tufted leather top.",
+            img: IMG + "jansen-bench.jpg", emoji: "🪑",
+            links: [["Jansen dealer", "https://www.vandaking.com/jansen-artist-piano-bench.html"], ["eBay", ebay("Jansen artist piano bench leather"), "alt"]] },
           { title: "Antique Metronome",
             note: "An old-school wind-up pendulum metronome. The more vintage-looking the better.",
             img: TH + "commons/thumb/e/eb/Metronome.webm/330px-Metronome.webm.jpg", emoji: "🎵",
             links: [["eBay", ebay("antique wind up metronome")], ["Etsy", etsy("antique metronome"), "alt"]] },
           { title: "Grand Piano Action Model",
             note: "A full kit for building a working model of a single grand piano key's action.",
-            emoji: "🎹",
+            img: IMG + "piano-action.jpg", emoji: "🎹",
             links: [["See it on Etsy", "https://www.etsy.com/uk/listing/1070907840/grand-piano-action-model-full-kit-learn"]] },
           { title: "Photography Gear",
             note: "A camera or some fun photography gadget. Open to ideas!",
-            emoji: "📷",
+            img: IMG + "camera.jpg", emoji: "📷",
             links: [["Browse", amazon("camera photography gift")]] },
           { title: "Drill",
             note: "A good cordless drill/driver.",
-            emoji: "🔧",
+            img: IMG + "drill.jpg", emoji: "🔧",
             links: [["Browse", amazon("cordless drill driver kit")]] },
           { title: "Mushroom Lamp",
-            note: "One of those cute retro mushroom-shaped table lamps.",
-            emoji: "🍄",
+            note: "A retro mushroom-shaped table lamp, like the classic Artemide Nesso. Any cute one works.",
+            img: IMG + "mushroom-lamp.jpg", emoji: "🍄",
             links: [["Amazon", amazon("mushroom lamp")], ["Etsy", etsy("mushroom lamp"), "alt"]] },
           { title: "Robot Arm",
             note: "A small desktop robot arm kit I can program and tinker with.",
-            emoji: "🦾",
+            img: IMG + "robot-arm.jpg", emoji: "🦾",
             links: [["Browse", amazon("desktop robot arm kit programmable")]] },
         ]
       },
@@ -314,9 +311,9 @@
         ]
       },
       {
-        name: "Lottery Money", money: "$$$$", items: [
+        name: "Retarded Money", money: "$$$$", items: [
           { title: "Local LLM Setup",
-            note: "An RTX 5090 rig or a Mac Studio, something to run AI models at home.",
+            note: "5090 rig / Mac Studio type shit.",
             img: TH + "commons/thumb/3/32/Mac_Studio_%282022%29_front.jpg/330px-Mac_Studio_%282022%29_front.jpg", emoji: "🧠",
             links: [["Mac Studio", "https://www.apple.com/mac-studio/"], ["RTX 5090", amazon("RTX 5090"), "alt"]] },
           { title: "Cello",
@@ -328,9 +325,9 @@
             img: TH + "commons/thumb/1/1b/Violin_VL100.png/330px-Violin_VL100.png", emoji: "🎻", contain: true,
             links: [["Browse", amazon("violin full size outfit")]] },
           { title: "Sotsu Foldable Side Monitor",
-            note: "The foldable portable monitor that attaches to the side of a laptop.",
-            emoji: "🖥️",
-            links: [["Find it", amazon("Sotsu foldable portable monitor")]] },
+            note: "Sotsu's FlipAction foldable portable monitors, the kind that sit beside a laptop.",
+            img: IMG + "sotsu-monitor.jpg", emoji: "🖥️",
+            links: [["Find it", amazon("Sotsu FlipAction portable monitor")]] },
         ]
       },
     ];
@@ -345,17 +342,17 @@
     ];
 
     const stickers = [
-      { title: "Digit LeBoid", note: "Cyberchase", emoji: "🦅", q: "digit cyberchase sticker" },
+      { title: "Digit LeBoid", note: "Cyberchase", img: IMG + "digit.png", contain: true, emoji: "🦅", q: "digit cyberchase sticker" },
       { title: "USA Flag (3×5)", note: "", img: TH + "commons/thumb/9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg/330px-Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg.png", emoji: "🇺🇸", q: "usa flag sticker 3x5" },
-      { title: "Ruff Ruffman", note: "Fetch! with Ruff Ruffman", emoji: "🐶", q: "ruff ruffman sticker" },
-      { title: "Toothless", note: "How to Train Your Dragon", emoji: "🐉", q: "toothless sticker" },
+      { title: "Ruff Ruffman", note: "Fetch! with Ruff Ruffman", img: IMG + "ruff-ruffman.png", contain: true, emoji: "🐶", q: "ruff ruffman sticker" },
+      { title: "Toothless", note: "How to Train Your Dragon", img: IMG + "toothless.jpg", emoji: "🐉", q: "toothless sticker" },
       { title: "Duck Song Duck", note: "Got any grapes?", img: TH + "en/thumb/2/22/The_Duck_Song_YouTube_thumbnail.jpg/330px-The_Duck_Song_YouTube_thumbnail.jpg", emoji: "🦆", q: "duck song sticker" },
       { title: "Shredder", note: "TMNT", img: WM + "en/4/4a/Shredder_TMNT.webp", emoji: "🥷", q: "shredder tmnt sticker" },
       { title: "Crayola", note: "", img: TH + "en/thumb/d/db/Crayola_current_logo.svg/330px-Crayola_current_logo.svg.png", emoji: "🖍️", contain: true, q: "crayola sticker" },
-      { title: "Kid City Road Rug", note: "The classic play-mat road rug", emoji: "🛣️", q: "kid city road rug sticker" },
-      { title: "Queen Crest", note: "The band's logo", emoji: "👑", q: "queen band crest sticker" },
+      { title: "Kid City Road Rug", note: "The classic play-mat road rug", img: IMG + "road-rug.jpg", emoji: "🛣️", q: "kid city road rug sticker" },
+      { title: "Queen Crest", note: "The band's crest", img: IMG + "queen-crest.png", contain: true, emoji: "👑", q: "queen band crest sticker" },
       { title: "Eeyore", note: "", img: TH + "commons/thumb/6/67/Winnie-the-Pooh_166-1.png/330px-Winnie-the-Pooh_166-1.png", emoji: "🫏", contain: true, q: "eeyore sticker" },
-      { title: "Dino Nugget", note: "", emoji: "🦕", q: "dino nugget sticker" },
+      { title: "Dino Nugget", note: "", img: IMG + "dino-nuggets.jpg", contain: true, emoji: "🦕", q: "dino nugget sticker" },
     ];
 
     const soccer = [
