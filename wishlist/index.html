@@ -214,12 +214,13 @@
     <a href="#stickers">💻 Laptop Stickers</a>
     <a href="#soccer">⚽ Soccer Balls</a>
     <a href="#sheet-music">🎼 Sheet Music</a>
+    <a href="#dream">💸 Dream Big</a>
   </nav>
 
   <main>
     <section id="wishlist">
       <h2>🎁 The Wishlist</h2>
-      <p class="sub">Grouped roughly by price, from "reasonable" to "absolutely not, but a guy can dream."</p>
+      <p class="sub">The normal stuff. Any of these would be awesome.</p>
       <div id="tiers"></div>
     </section>
 
@@ -256,6 +257,11 @@
           <p>It's on the shared Amazon account, so open <em>Your Lists</em> in Amazon and look for it there.</p>
         </div>
       </div>
+    </section>
+    <section id="dream">
+      <h2>💸 Outside Any Reasonable Budget</h2>
+      <p class="sub">Absolutely not expected. Just here so the list is complete, and in case a guy can dream.</p>
+      <div id="big-tiers"></div>
     </section>
   </main>
 
@@ -297,6 +303,9 @@
             links: [["Amazon", amazon("mushroom lamp")], ["Etsy", etsy("mushroom lamp"), "alt"]] },
         ]
       },
+    ];
+
+    const bigTiers = [
       {
         name: "Big Money", money: "$$$", items: [
           { title: "Hybrid Piano",
@@ -392,9 +401,11 @@
         ${links ? `<div class="links">${links}</div>` : ""}</div></article>`;
     }
 
-    document.getElementById("tiers").innerHTML = tiers.map(t => `
+    const renderTiers = ts => ts.map(t => `
       <h3 class="tier-title"><span class="money">${t.money}</span> ${esc(t.name)}</h3>
       <div class="grid">${t.items.map(i => card(i)).join("")}</div>`).join("");
+    document.getElementById("tiers").innerHTML = renderTiers(tiers);
+    document.getElementById("big-tiers").innerHTML = renderTiers(bigTiers);
 
     document.getElementById("tech-grid").innerHTML = tech.map(i => card(i)).join("");
 
