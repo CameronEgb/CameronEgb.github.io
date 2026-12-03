@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎄 Holiday Wishlist</title>
+  <meta name="description" content="My holiday wishlist: gift ideas, links and pictures." />
+  <meta property="og:title" content="🎄 Holiday Wishlist" />
+  <meta property="og:description" content="Gift ideas, with links and pictures." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pine: #0f3d2e;
+      --pine-dark: #082319;
+      --red: #c0392b;
+      --red-dark: #8e2318;
+      --gold: #f1c40f;
+      --cream: #fdf6e3;
+      --ink: #2b2b2b;
+      --muted: #6b6b6b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,.06) 0 2px, transparent 3px) 0 0/60px 60px,
+        radial-gradient(circle at 70% 60%, rgba(255,255,255,.05) 0 1.5px, transparent 2.5px) 0 0/45px 45px,
+        linear-gradient(180deg, var(--pine-dark), var(--pine) 40%, var(--pine-dark));
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ---------- snow ---------- */
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .flake {
+      position: absolute; top: -2rem; color: #fff; opacity: .8;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+    @keyframes fall {
+      to { transform: translate(var(--drift), 110vh) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+    /* ---------- lights ---------- */
+    .lights {
+      position: relative; z-index: 1;
+      display: flex; justify-content: space-around;
+      padding: 0 1rem; margin: 0; list-style: none;
+      height: 46px; overflow: hidden;
+    }
+    .lights::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 10px;
+      border-top: 2px solid #1d1d1d;
+      border-radius: 50%;
+    }
+    .lights li {
+      position: relative; top: 14px;
+      width: 12px; height: 22px; border-radius: 50%;
+      background: var(--c); box-shadow: 0 4px 18px 3px var(--c);
+      animation: twinkle 1.6s ease-in-out infinite alternate;
+    }
+    .lights li::before {
+      content: ""; position: absolute; top: -6px; left: 2px;
+      width: 8px; height: 7px; background: #333; border-radius: 2px;
+    }
+    .lights li:nth-child(4n+1) { --c: #ff4d4d; }
+    .lights li:nth-child(4n+2) { --c: #ffd84d; animation-delay: .4s; }
+    .lights li:nth-child(4n+3) { --c: #4dff88; animation-delay: .8s; }
+    .lights li:nth-child(4n+4) { --c: #4dc3ff; animation-delay: 1.2s; }
+    @keyframes twinkle { from { opacity: 1; } to { opacity: .35; box-shadow: none; } }
+    @media (prefers-reduced-motion: reduce) { .lights li { animation: none; } }
+
+    /* ---------- header ---------- */
+    header {
+      position: relative; z-index: 1;
+      text-align: center; color: var(--cream);
+      padding: 1.5rem 1rem 1rem;
+    }
+    h1 {
+      font-family: "Mountains of Christmas", cursive;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      margin: 0; line-height: 1.05;
+      text-shadow: 0 3px 0 var(--red-dark), 0 0 30px rgba(241,196,15,.35);
+    }
+    header p { margin: .6rem auto 0; max-width: 40rem; opacity: .9; }
+
+    nav.toc {
+      position: relative; z-index: 1;
+      display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center;
+      padding: 1rem;
+    }
+    nav.toc a {
+      color: var(--cream); text-decoration: none; font-size: .9rem; font-weight: 600;
+      padding: .45rem .9rem; border-radius: 999px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+      transition: background .2s;
+    }
+    nav.toc a:hover, nav.toc a:focus-visible { background: var(--red); }
+
+    main { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 1rem 4rem; }
+
+    /* ---------- sections ---------- */
+    section {
+      background: var(--cream);
+      border-radius: 18px;
+      margin: 2rem 0;
+      padding: 1.5rem 1.5rem 1.75rem;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      border: 3px solid transparent;
+      background-clip: padding-box;
+    }
+    /* candy-cane trim */
+    section::before {
+      content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: 20px;
+      background: repeating-linear-gradient(45deg, var(--red) 0 14px, #fff 14px 28px);
+    }
+    section h2 {
+      font-family: "Mountains of Christmas", cursive;
+      color: var(--red-dark);
+      font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+      margin: 0 0 .15rem;
+    }
+    .sub { color: var(--muted); margin: 0 0 1.25rem; font-size: .95rem; }
+    .tier {
+      display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; color: #fff; background: var(--pine);
+      padding: .2rem .6rem; border-radius: 6px; margin-bottom: .4rem;
+    }
+    h3.tier-title {
+      font-size: 1.15rem; margin: 1.5rem 0 .75rem; color: var(--pine);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    h3.tier-title:first-of-type { margin-top: .5rem; }
+    h3.tier-title .money { color: var(--red); letter-spacing: .1em; }
+
+    /* ---------- cards ---------- */
+    .grid {
+      display: grid; gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    }
+    .grid.small { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .card {
+      background: #fff; border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      border: 1px solid #eee;
+      transition: transform .2s, box-shadow .2s;
+      position: relative;
+    }
+    .card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 10px 22px rgba(0,0,0,.15); }
+    .thumb {
+      aspect-ratio: 4 / 3; display: grid; place-items: center;
+      background: linear-gradient(135deg, #f7efe0, #efe3cc);
+      overflow: hidden;
+    }
+    .grid.games .thumb { aspect-ratio: 3 / 4; background: #1b1b2f; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .grid.games .thumb img, .thumb img.contain { object-fit: contain; padding: .5rem; }
+    .thumb .emoji { font-size: 3.6rem; line-height: 1; }
+    .grid.small .thumb .emoji { font-size: 3rem; }
+    .body { padding: .8rem .9rem 1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+    .body h4 { margin: 0; font-size: 1rem; line-height: 1.3; }
+    .body p { margin: 0; font-size: .85rem; color: var(--muted); }
+    .links { margin-top: auto; padding-top: .5rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .links a {
+      font-size: .78rem; font-weight: 600; text-decoration: none;
+      color: #fff; background: var(--red); padding: .3rem .65rem; border-radius: 999px;
+    }
+    .links a.alt { background: var(--pine); }
+    .links a:hover, .links a:focus-visible { filter: brightness(1.15); }
+    .rank {
+      position: absolute; top: .5rem; left: .5rem; z-index: 2;
+      width: 2rem; height: 2rem; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 700; font-size: .9rem;
+      background: var(--gold); color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.3);
+    }
+
+    /* sheet music callout */
+    .callout {
+      display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap;
+      background: #fff; border: 2px dashed var(--red); border-radius: 14px; padding: 1.25rem;
+    }
+    .callout .emoji { font-size: 3.5rem; }
+    .callout p { margin: .25rem 0 0; }
+    .callout strong.list { color: var(--red-dark); }
+
+    footer { position: relative; z-index: 1; text-align: center; color: var(--cream); opacity: .75; padding: 0 1rem 2.5rem; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <ul class="lights" aria-hidden="true">
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+  </ul>
+
+  <header>
+    <h1>My Holiday Wishlist</h1>
+    <p>Thanks for looking! 🎅 Pictures and links are just there to show what I mean. Any version or brand is great unless I say otherwise.</p>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#wishlist">🎁 Wishlist</a>
+    <a href="#games">🎮 GameCube Games</a>
+    <a href="#stickers">💻 Laptop Stickers</a>
+    <a href="#soccer">⚽ Soccer Balls</a>
+    <a href="#sheet-music">🎼 Sheet Music</a>
+  </nav>
+
+  <main>
+    <section id="wishlist">
+      <h2>🎁 The Wishlist</h2>
+      <p class="sub">Grouped roughly by price, from "stocking stuffer-ish" to "absolutely not, but a guy can dream."</p>
+      <div id="tiers"></div>
+    </section>
+
+    <section id="games">
+      <h2>🎮 GameCube Games</h2>
+      <p class="sub">In order of how much I want them. #1 is the one I want most.</p>
+      <div class="grid games" id="games-grid"></div>
+    </section>
+
+    <section id="stickers">
+      <h2>💻 Laptop Stickers</h2>
+      <p class="sub">Any of these, any style. Small or medium vinyl stickers are perfect.</p>
+      <div class="grid small" id="stickers-grid"></div>
+    </section>
+
+    <section id="soccer">
+      <h2>⚽ Soccer Ball Collection</h2>
+      <p class="sub">Adding to the collection. Official match balls or replicas both work.</p>
+      <div class="grid" id="soccer-grid"></div>
+    </section>
+
+    <section id="sheet-music">
+      <h2>🎼 Sheet Music</h2>
+      <div class="callout">
+        <div class="emoji" aria-hidden="true">🎹</div>
+        <div>
+          <strong>Check the Amazon wishlist called <strong class="list">"Sheet Music"</strong>.</strong>
+          <p>It's on the shared Amazon account, so open <em>Your Lists</em> in Amazon and look for it there.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Happy Holidays! ❄️ 🎄 ⛄</footer>
+
+  <script>
+    // ---------- helpers ----------
+    const amazon = q => "https://www.amazon.com/s?k=" + encodeURIComponent(q);
+    const ebay   = q => "https://www.ebay.com/sch/i.html?_nkw=" + encodeURIComponent(q);
+    const etsy   = q => "https://www.etsy.com/search?q=" + encodeURIComponent(q);
+    const redbubble = q => "https://www.redbubble.com/shop?query=" + encodeURIComponent(q) + "&iaCode=all-stickers";
+    const WM = "https://upload.wikimedia.org/wikipedia/";
+    const TH = "https://thumb.wikimedia.org/wikipedia/";
+
+    // ---------- data ----------
+    const tiers = [
+      {
+        name: "If You're Feeling It", money: "$", items: [
+          { title: "Home NAS or a Raspberry Pi–type board",
+            note: "Something to build a cool home project with. A small file server or a Pi kit both count.",
+            img: TH + "commons/thumb/a/a2/NAS_server.png/330px-NAS_server.png", emoji: "🖥️",
+            links: [["Raspberry Pi kits", amazon("raspberry pi 5 starter kit")], ["Home NAS", amazon("home NAS 2 bay"), "alt"]] },
+        ]
+      },
+      {
+        name: "Normal(er) Asks", money: "$$", items: [
+          { title: "Classic Piano Bench",
+            note: "The iconic kind with scrolled sides and a leather (or leather-look) top.",
+            emoji: "🪑",
+            links: [["Find one", amazon("scroll side adjustable piano bench leather")]] },
+          { title: "Antique Metronome",
+            note: "An old-school wind-up pendulum metronome. The more vintage-looking the better.",
+            img: TH + "commons/thumb/e/eb/Metronome.webm/330px-Metronome.webm.jpg", emoji: "🎵",
+            links: [["eBay", ebay("antique wind up metronome")], ["Etsy", etsy("antique metronome"), "alt"]] },
+          { title: "Grand Piano Action Model",
+            note: "A full kit for building a working model of a single grand piano key's action.",
+            emoji: "🎹",
+            links: [["See it on Etsy", "https://www.etsy.com/uk/listing/1070907840/grand-piano-action-model-full-kit-learn"]] },
+          { title: "Photography Gear",
+            note: "A camera or some fun photography gadget. Open to ideas!",
+            emoji: "📷",
+            links: [["Browse", amazon("camera photography gift")]] },
+          { title: "Drill",
+            note: "A good cordless drill/driver.",
+            emoji: "🔧",
+            links: [["Browse", amazon("cordless drill driver kit")]] },
+          { title: "Mushroom Lamp",
+            note: "One of those cute retro mushroom-shaped table lamps.",
+            emoji: "🍄",
+            links: [["Amazon", amazon("mushroom lamp")], ["Etsy", etsy("mushroom lamp"), "alt"]] },
+          { title: "Robot Arm",
+            note: "A small desktop robot arm kit I can program and tinker with.",
+            emoji: "🦾",
+            links: [["Browse", amazon("desktop robot arm kit programmable")]] },
+        ]
+      },
+      {
+        name: "Big Money", money: "$$$", items: [
+          { title: "Hybrid Piano",
+            note: "A digital piano with a real acoustic-style hammer action (Yamaha AvantGrand, Kawai NV, Casio Celviano Grand Hybrid, etc.).",
+            img: TH + "commons/thumb/9/9d/Digital-piano-423.jpg/330px-Digital-piano-423.jpg", emoji: "🎹",
+            links: [["Browse", amazon("hybrid digital piano")]] },
+        ]
+      },
+      {
+        name: "Lottery Money", money: "$$$$", items: [
+          { title: "Local LLM Setup",
+            note: "An RTX 5090 rig or a Mac Studio, something to run AI models at home.",
+            img: TH + "commons/thumb/3/32/Mac_Studio_%282022%29_front.jpg/330px-Mac_Studio_%282022%29_front.jpg", emoji: "🧠",
+            links: [["Mac Studio", "https://www.apple.com/mac-studio/"], ["RTX 5090", amazon("RTX 5090"), "alt"]] },
+          { title: "Cello",
+            note: "",
+            img: TH + "commons/thumb/5/5f/Cello_front_side.png/330px-Cello_front_side.png", emoji: "🎻", contain: true,
+            links: [["Browse", amazon("cello full size outfit")]] },
+          { title: "Violin",
+            note: "",
+            img: TH + "commons/thumb/1/1b/Violin_VL100.png/330px-Violin_VL100.png", emoji: "🎻", contain: true,
+            links: [["Browse", amazon("violin full size outfit")]] },
+          { title: "Sotsu Foldable Side Monitor",
+            note: "The foldable portable monitor that attaches to the side of a laptop.",
+            emoji: "🖥️",
+            links: [["Find it", amazon("Sotsu foldable portable monitor")]] },
+        ]
+      },
+    ];
+
+    const games = [
+      { title: "Super Mario Sunshine", img: WM + "en/0/05/Super_Mario_Sunshine_Box_Art.png", wiki: "https://en.wikipedia.org/wiki/Super_Mario_Sunshine" },
+      { title: "NBA Street Vol. 2", img: WM + "en/e/ea/NBA_Street_Vol._2_Coverart.png", wiki: "https://en.wikipedia.org/wiki/NBA_Street_Vol._2" },
+      { title: "Mario Kart: Double Dash!!", img: WM + "en/7/78/Mario_Kart_Double_Dash.jpg", wiki: "https://en.wikipedia.org/wiki/Mario_Kart:_Double_Dash" },
+      { title: "Super Smash Bros. Melee", img: WM + "en/7/75/Super_Smash_Bros_Melee_box_art.png", wiki: "https://en.wikipedia.org/wiki/Super_Smash_Bros._Melee" },
+      { title: "Tony Hawk's Pro Skater 3", img: WM + "en/2/2b/Tony_Hawk%27s_Pro_Skater_3_Coverart.jpg", wiki: "https://en.wikipedia.org/wiki/Tony_Hawk%27s_Pro_Skater_3" },
+      { title: "Luigi's Mansion", img: WM + "en/5/5e/Lmbox.jpg", wiki: "https://en.wikipedia.org/wiki/Luigi%27s_Mansion" },
+    ];
+
+    const stickers = [
+      { title: "Digit LeBoid", note: "Cyberchase", emoji: "🦅", q: "digit cyberchase sticker" },
+      { title: "USA Flag (3×5)", note: "", img: TH + "commons/thumb/9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg/330px-Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg.png", emoji: "🇺🇸", q: "usa flag sticker 3x5" },
+      { title: "Ruff Ruffman", note: "Fetch! with Ruff Ruffman", emoji: "🐶", q: "ruff ruffman sticker" },
+      { title: "Toothless", note: "How to Train Your Dragon", emoji: "🐉", q: "toothless sticker" },
+      { title: "Duck Song Duck", note: "Got any grapes?", img: TH + "en/thumb/2/22/The_Duck_Song_YouTube_thumbnail.jpg/330px-The_Duck_Song_YouTube_thumbnail.jpg", emoji: "🦆", q: "duck song sticker" },
+      { title: "Shredder", note: "TMNT", img: WM + "en/4/4a/Shredder_TMNT.webp", emoji: "🥷", q: "shredder tmnt sticker" },
+      { title: "Crayola", note: "", img: TH + "en/thumb/d/db/Crayola_current_logo.svg/330px-Crayola_current_logo.svg.png", emoji: "🖍️", contain: true, q: "crayola sticker" },
+      { title: "Kid City Road Rug", note: "The classic play-mat road rug", emoji: "🛣️", q: "kid city road rug sticker" },
+      { title: "Queen Crest", note: "The band's logo", emoji: "👑", q: "queen band crest sticker" },
+      { title: "Eeyore", note: "", img: TH + "commons/thumb/6/67/Winnie-the-Pooh_166-1.png/330px-Winnie-the-Pooh_166-1.png", emoji: "🫏", contain: true, q: "eeyore sticker" },
+      { title: "Dino Nugget", note: "", emoji: "🦕", q: "dino nugget sticker" },
+    ];
+
+    const soccer = [
+      { title: "Adidas Brazuca", note: "The 2014 World Cup match ball.", img: TH + "commons/thumb/3/3b/Brazil_and_Colombia_match_at_the_FIFA_World_Cup_2014-07-04_%2815%29_%28cropped%29.jpg/330px-Brazil_and_Colombia_match_at_the_FIFA_World_Cup_2014-07-04_%2815%29_%28cropped%29.jpg", emoji: "⚽",
+        links: [["Amazon", amazon("adidas brazuca ball")], ["eBay", ebay("adidas brazuca ball"), "alt"]] },
+      { title: "Nike Ordem 4", note: "Premier League match ball, 2016–17.", img: TH + "commons/thumb/c/c1/Nike_ordem_football.jpg/330px-Nike_ordem_football.jpg", emoji: "⚽",
+        links: [["Amazon", amazon("nike ordem 4 ball")], ["eBay", ebay("nike ordem 4 ball"), "alt"]] },
+    ];
+
+    // ---------- rendering ----------
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function thumb(item) {
+      const emoji = `<span class="emoji" aria-hidden="true">${item.emoji || "🎁"}</span>`;
+      if (!item.img) return `<div class="thumb">${emoji}</div>`;
+      // If a picture fails to load, fall back to the emoji.
+      return `<div class="thumb"><img src="${esc(item.img)}" alt="${esc(item.title)}" loading="lazy" referrerpolicy="no-referrer"
+        ${item.contain ? 'class="contain"' : ""}
+        onerror="this.parentNode.innerHTML='<span class=&quot;emoji&quot; aria-hidden=&quot;true&quot;>${item.emoji || "🎁"}</span>'"></div>`;
+    }
+
+    function card(item, extra = "") {
+      const links = (item.links || []).map(([label, href, cls]) =>
+        `<a href="${esc(href)}" target="_blank" rel="noopener"${cls ? ` class="${cls}"` : ""}>${esc(label)}</a>`).join("");
+      return `<article class="card">${extra}${thumb(item)}
+        <div class="body"><h4>${esc(item.title)}</h4>${item.note ? `<p>${esc(item.note)}</p>` : ""}
+        ${links ? `<div class="links">${links}</div>` : ""}</div></article>`;
+    }
+
+    document.getElementById("tiers").innerHTML = tiers.map(t => `
+      <h3 class="tier-title"><span class="money">${t.money}</span> ${esc(t.name)}</h3>
+      <div class="grid">${t.items.map(i => card(i)).join("")}</div>`).join("");
+
+    document.getElementById("games-grid").innerHTML = games.map((g, i) =>
+      card({ ...g, emoji: "🎮", note: "GameCube",
+        links: [["Find it on eBay", ebay(g.title + " gamecube")], ["About", g.wiki, "alt"]] },
+        `<span class="rank" aria-label="Rank ${i + 1}">${i + 1}</span>`)).join("");
+
+    document.getElementById("stickers-grid").innerHTML = stickers.map(s =>
+      card({ ...s, links: [["Redbubble", redbubble(s.q)], ["Etsy", etsy(s.q), "alt"]] })).join("");
+
+    document.getElementById("soccer-grid").innerHTML = soccer.map(s => card(s)).join("");
+
+    // ---------- snow ----------
+    const snow = document.querySelector(".snow");
+    const flakes = ["❄", "❅", "❆", "•"];
+    for (let i = 0; i < 45; i++) {
+      const f = document.createElement("span");
+      f.className = "flake";
+      f.textContent = flakes[i % flakes.length];
+      f.style.left = Math.random() * 100 + "vw";
+      f.style.fontSize = (0.5 + Math.random() * 1.1) + "rem";
+      f.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
+      f.style.animationDuration = (8 + Math.random() * 12) + "s";
+      f.style.animationDelay = (-Math.random() * 20) + "s";
+      f.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+      snow.appendChild(f);
+    }
+  </script>
+</body>
+</html>
