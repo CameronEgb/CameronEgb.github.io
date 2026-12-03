@@ -182,15 +182,6 @@
       background: var(--gold); color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.3);
     }
 
-    /* sheet music callout */
-    .callout {
-      display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap;
-      background: #fff; border: 2px dashed var(--red); border-radius: 14px; padding: 1.25rem;
-    }
-    .callout .emoji { font-size: 3.5rem; }
-    .callout p { margin: .25rem 0 0; }
-    .callout strong.list { color: var(--red-dark); }
-
     footer { position: relative; z-index: 1; text-align: center; color: var(--cream); opacity: .75; padding: 0 1rem 2.5rem; font-size: .85rem; }
   </style>
 </head>
@@ -213,7 +204,6 @@
     <a href="#games">🎮 GameCube Games</a>
     <a href="#stickers">💻 Laptop Stickers</a>
     <a href="#soccer">⚽ Soccer Balls</a>
-    <a href="#sheet-music">🎼 Sheet Music</a>
     <a href="#dream">💸 Dream Big</a>
   </nav>
 
@@ -248,16 +238,6 @@
       <div class="grid" id="soccer-grid"></div>
     </section>
 
-    <section id="sheet-music">
-      <h2>🎼 Sheet Music</h2>
-      <div class="callout">
-        <div class="emoji" aria-hidden="true">🎹</div>
-        <div>
-          <strong>Check the Amazon wishlist called <strong class="list">"Sheet Music"</strong>.</strong>
-          <p>It's on the shared Amazon account, so open <em>Your Lists</em> in Amazon and look for it there.</p>
-        </div>
-      </div>
-    </section>
     <section id="dream">
       <h2>💸 Outside Any Reasonable Budget</h2>
       <p class="sub">Absolutely not expected. Just here so the list is complete, and in case a guy can dream.</p>
@@ -293,6 +273,9 @@
             note: "A full kit for building a working model of a single grand piano key's action.",
             img: IMG + "piano-action.jpg", emoji: "🎹",
             links: [["See it", "https://www.pianotechnicianacademy.com/products/grand-piano-action-model"]] },
+          { title: "Sheet Music",
+            note: "Check the Amazon wishlist called \"Sheet Music\". It's on the shared Amazon account, under Your Lists.",
+            img: IMG + "sheet-music.jpg", emoji: "🎼" },
           { title: "Drill",
             note: "A good cordless drill/driver.",
             img: IMG + "drill.jpg", emoji: "🔧",
